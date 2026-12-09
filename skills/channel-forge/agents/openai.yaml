@@ -1,0 +1,4 @@
+interface:
+  display_name: "Channel Forge"
+  short_description: "Analyse a channel, then build an original one in its format"
+  default_prompt: "Use $channel-forge with the channel or video link I give you: ask me your questions first, score how much of it AI can make, then build our own version step by step and skip anything I say I already have."

@@ -1,0 +1,4 @@
+# Optional: needed by `ingest` and by ffmpeg-based commands (`assemble --run`, `inspect`).
+# ffmpeg itself: install it on your system, or let imageio-ffmpeg provide a bundled build.
+yt-dlp>=2025.1.1
+imageio-ffmpeg>=0.5.1

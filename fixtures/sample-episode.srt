@@ -1,0 +1,91 @@
+1
+00:00:00,000 --> 00:00:04,200
+Your city is not running out of water. It is running out of cheap water.
+
+2
+00:00:04,200 --> 00:00:09,400
+And the difference between those two sentences is about four hundred billion rupees.
+
+3
+00:00:09,400 --> 00:00:14,800
+Every year, Indian cities lose more water to leaking pipes than they deliver to homes.
+
+4
+00:00:14,800 --> 00:00:20,100
+That is not a drought problem. That is a plumbing problem, and plumbing is fixable.
+
+5
+00:00:20,100 --> 00:00:26,000
+Let me show you where the water actually goes, because the map is not what you expect.
+
+6
+00:00:26,000 --> 00:00:31,500
+Start with the source. A reservoir, a river, or in a third of our cities, groundwater.
+
+7
+00:00:31,500 --> 00:00:37,200
+Pumping groundwater costs electricity. Electricity is subsidised, so the water feels free.
+
+8
+00:00:37,200 --> 00:00:43,000
+When something feels free, nobody measures it. When nobody measures it, nobody maintains it.
+
+9
+00:00:43,000 --> 00:00:49,400
+The 2018 audit of twenty-nine cities found non-revenue water between thirty and fifty percent.
+
+10
+00:00:49,400 --> 00:00:55,000
+Half the water is paid for, treated, pumped, and then lost before it reaches a tap.
+
+11
+00:00:55,000 --> 00:01:01,200
+Now the second half of the story. The pipes were laid in the nineteen seventies and eighties.
+
+12
+00:01:01,200 --> 00:01:07,000
+Design life: thirty years. Current age in most metros: forty-five to fifty-five years.
+
+13
+00:01:07,000 --> 00:01:13,400
+Replacing them is unglamorous work. No ribbon cutting, no photo, no inauguration plaque.
+
+14
+00:01:13,400 --> 00:01:19,000
+So the money goes to new treatment plants instead, which look like progress and photograph well.
+
+15
+00:01:19,000 --> 00:01:25,600
+A new plant added to a leaking network simply leaks more expensively.
+
+16
+00:01:25,600 --> 00:01:31,000
+Here is the objection. Leak repair is expensive and disruptive, and cities are broke.
+
+17
+00:01:31,000 --> 00:01:36,800
+True. But a leak survey costs a fraction of a new plant, and it pays back in under three years.
+
+18
+00:01:36,800 --> 00:01:42,400
+Pune cut non-revenue water by a fifth in four years by mapping and metering, not by building.
+
+19
+00:01:42,400 --> 00:01:48,000
+The lesson is not that cities are incompetent. It is that invisible infrastructure loses every budget fight.
+
+20
+00:01:48,000 --> 00:01:54,200
+So the fix starts with making it visible: publish the loss numbers every quarter, by ward.
+
+21
+00:01:54,200 --> 00:02:00,000
+Once a number is public, someone has to defend it. That is the whole trick.
+
+22
+00:02:00,000 --> 00:02:06,400
+Next time your tap runs dry, ask for the loss figure for your ward. That is a question with an answer.
+
+23
+00:02:06,400 --> 00:02:11,000
+If this was useful, the sources are on screen and in the description. See you next week.

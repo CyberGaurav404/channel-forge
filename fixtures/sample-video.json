@@ -1,0 +1,10 @@
+{
+  "_note": "Sample video metadata for offline runs. Replace with your own or set YOUTUBE_API_KEY.",
+  "id": "samplevid01",
+  "title": "Why Your City Is Always Out of Water",
+  "published": "2026-09-12T10:00:00Z",
+  "duration_seconds": 512,
+  "views": 1840000,
+  "likes": 92000,
+  "comments": 4100
+}

@@ -1,0 +1,29 @@
+# A channel brief. Copy this file, rename it, and describe your own channel.
+name: example-explainer
+tagline: One idea, explained properly, in eight minutes.
+
+format: explainer            # explainer | interview | news-recap | documentary
+audience: Curious adults who want the "why", not just the headline.
+language: en-IN
+
+tone:
+  - curious
+  - concrete
+  - calm
+
+episode:
+  target_minutes: 8
+  segments:
+    - Hook — one surprising fact, no intro music
+    - Context — why this matters now
+    - Key point one
+    - Key point two
+    - Counterpoint — the strongest objection
+    - Takeaway — what to do with this
+  cta: Follow for one explainer a week.
+
+constraints:
+  - Original script. Never paraphrase a single source end to end.
+  - Cite sources on screen for every number.
+  - No footage lifted from other channels.
+  - No cloning of a real person's voice or likeness.

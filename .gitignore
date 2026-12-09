@@ -1,0 +1,29 @@
+# generated artefacts
+outputs/*
+!outputs/.gitkeep
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# media
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.png
+*.jpg
+*.jpeg
+
+# per-user project state
+project/
+
+# secrets / local config
+.env
+.env.*
+!.env.example
+local/

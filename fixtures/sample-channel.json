@@ -1,0 +1,20 @@
+{
+  "_note": "Sample data for offline runs. This channel is fictional - replace it with your own snapshot or set YOUTUBE_API_KEY.",
+  "id": "UCsample000000000000000",
+  "title": "The Quiet Explainer",
+  "handle": "@quietexplainer",
+  "description": "One idea per episode, explained properly. Sources on screen, no filler.",
+  "subscribers": 184000,
+  "video_count": 62,
+  "total_views": 21400000,
+  "country": "IN",
+  "keywords": ["explainer", "science", "economics", "documentary"],
+  "videos": [
+    {"id": "v1", "title": "Why Your City Is Always Out of Water", "published": "2026-09-12T10:00:00Z", "duration_seconds": 512, "views": 1840000, "likes": 92000, "comments": 4100},
+    {"id": "v2", "title": "The 3 Numbers That Decide Your Rent", "published": "2026-08-29T10:00:00Z", "duration_seconds": 448, "views": 960000, "likes": 51000, "comments": 2300},
+    {"id": "v3", "title": "What Happens When a City Runs Out of Power", "published": "2026-08-15T10:00:00Z", "duration_seconds": 601, "views": 742000, "likes": 39000, "comments": 1800},
+    {"id": "v4", "title": "The Hidden Cost of Cheap Clothes", "published": "2026-08-01T10:00:00Z", "duration_seconds": 655, "views": 1210000, "likes": 68000, "comments": 5200},
+    {"id": "v5", "title": "Why Trains Are Coming Back", "published": "2026-07-18T10:00:00Z", "duration_seconds": 488, "views": 388000, "likes": 21000, "comments": 900},
+    {"id": "v6", "title": "Is Your Degree Still Worth It?", "published": "2026-07-04T10:00:00Z", "duration_seconds": 703, "views": 1560000, "likes": 88000, "comments": 7400}
+  ]
+}
