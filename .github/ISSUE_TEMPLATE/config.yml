@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How the pipeline works
+    url: https://github.com/CyberGaurav404/channel-forge/blob/main/docs/how-it-works.md
+    about: Read this before filing a bug - it explains each stage and what it refuses to do.
+  - name: The guardrails
+    url: https://github.com/CyberGaurav404/channel-forge/blob/main/docs/guardrails.md
+    about: Why the tool will not download videos, clone identities, or invent facts.

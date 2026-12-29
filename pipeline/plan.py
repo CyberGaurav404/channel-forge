@@ -30,7 +30,7 @@ def build_plan(brief: Brief) -> list[Beat]:
         budgets = [round(total / count, 1)] * count
 
     beats: list[Beat] = []
-    for position, (segment, minutes) in enumerate(zip(segments, budgets), start=1):
+    for position, (segment, minutes) in enumerate(zip(segments, budgets, strict=False), start=1):
         beats.append(
             Beat(
                 index=position,

@@ -108,10 +108,8 @@ class RealRenderTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            stills = [
+            for index in (1, 2):
                 make_thumbnail(root / f"{index:02d}.png", f"Shot {index}", "b-roll")
-                for index in (1, 2)
-            ]
             command, target = render(root, root / "build" / "out.mp4", audio_seconds=4)
             run(command, cwd=target.parent)
             self.assertTrue(target.is_file())

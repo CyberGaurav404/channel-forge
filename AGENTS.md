@@ -1,6 +1,6 @@
 # Instructions for coding agents
 
-You are picking up `channel-forge`, a Python 3.11+ CLI. Read this file first, then
+You are picking up `channel-forge`, a Python 3.12+ CLI. Read this file first, then
 `README.md`, then `docs/architecture.md`. Everything below is expected of you.
 
 ## Two entry points
@@ -19,10 +19,13 @@ regenerate anything marked `have`.
 
 ## Ground truth
 
-- Python 3.11+ (3.12 in CI), stdlib + `PyYAML` + `Pillow`. No other runtime dependencies.
-  Do not add a framework, a queue, an ORM or a vector database without being asked.
-- Entry point: `python -m pipeline.cli <command>`. Every command has `--help`.
-- Tests: `python -m unittest discover -s tests -v` (35 tests, must stay green).
+- Python 3.12+ (3.12 and 3.13 in CI), stdlib + `PyYAML` + `Pillow`. No other runtime
+  dependencies. Do not add a framework, a queue, an ORM or a vector database without being
+  asked. `yt-dlp` and `imageio-ffmpeg` are optional extras, never requirements.
+- Entry point: `python -m pipeline.cli <command>`, or `channel-forge <command>` once installed.
+  Every command has `--help`.
+- Tests: `python -m unittest discover -s tests -v` (94 tests, must stay green).
+- Lint: `ruff check .` (config in `pyproject.toml`).
 - Offline first: every network path has a fixture fallback in `fixtures/`. Keep it that way —
   the whole suite must pass with no API keys and no internet.
 
@@ -68,7 +71,9 @@ kit       all of the above in one folder
    one-shot run.
 4. Fixture + tests in `tests/`. Run the suite. Run the demo:
    `python -m pipeline.cli kit --channel fixtures/sample-channel.json --transcript fixtures/sample-episode.srt --out outputs/kit`
-5. Update `README.md` (command table) and `docs/architecture.md` (diagram).
+5. Update `README.md` (command table), `docs/architecture.md` (diagram),
+   `skills/channel-forge/references/commands.md`, and `CHANGELOG.md` under `Unreleased`.
+   `tests/test_skill.py` fails if the skill's reference index and its folder disagree.
 
 ## Roadmap, in order
 

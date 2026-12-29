@@ -20,9 +20,8 @@ episode:
 
 
 def write_brief(text: str) -> Path:
-    handle = tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False)
-    handle.write(text)
-    handle.close()
+    with tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False) as handle:
+        handle.write(text)
     return Path(handle.name)
 
 

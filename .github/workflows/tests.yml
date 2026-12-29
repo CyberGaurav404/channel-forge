@@ -5,18 +5,41 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-media.txt
+            requirements-dev.txt
+
       - name: Install
-        run: pip install -r requirements.txt -r requirements-media.txt
+        run: pip install -r requirements.txt -r requirements-media.txt -r requirements-dev.txt
+
       - name: Tests
         run: python -m unittest discover -s tests -v
+
+      - name: Lint
+        run: ruff check . --output-format=github
+
       - name: Demo run
         run: |
           python -m pipeline.cli kit \
@@ -26,3 +49,10 @@ jobs:
             --out outputs/kit
           test -f outputs/kit/brand/icon-800.png
           test -f outputs/kit/contact-sheet.jpg
+          test -f outputs/kit/episode-outline.md
+
+      - name: Skill folder is executable and complete
+        run: |
+          test -x install-skill.sh
+          test -x skills/channel-forge/scripts/check-env.sh
+          bash skills/channel-forge/scripts/check-env.sh || true

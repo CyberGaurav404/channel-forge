@@ -10,19 +10,7 @@ from .research import Channel
 from .transcript import Cue, full_text
 
 STOPWORDS = set(
-    """a about above after again against all am an and any are aren't as at be because been
-    before being below between both but by can cannot could couldn't did didn't do does
-    doesn't doing don't down during each few for from further had hadn't has hasn't have
-    haven't having he her here hers herself him himself his how i if in into is isn't it its
-    itself let's me more most mustn't my myself no nor not of off on once only or other ought
-    our ours ourselves out over own same shan't she should shouldn't so some such than that
-    the their theirs them themselves then there these they this those through to too under
-    until up very was wasn't we were weren't what when where which while who whom why with
-    won't would wouldn't you your yours yourself yourselves also going get got just like know
-    think really thing things lot want one two three make makes made say said says now new way
-    well much many still even back around actually basically kind sort maybe right yeah okay
-    look looking see seen come came goes went give given take taken every another something
-    anything everything nobody someone people""".split()
+    ["a", "about", "above", "after", "again", "against", "all", "am", "an", "and", "any", "are", "aren't", "as", "at", "be", "because", "been", "before", "being", "below", "between", "both", "but", "by", "can", "cannot", "could", "couldn't", "did", "didn't", "do", "does", "doesn't", "doing", "don't", "down", "during", "each", "few", "for", "from", "further", "had", "hadn't", "has", "hasn't", "have", "haven't", "having", "he", "her", "here", "hers", "herself", "him", "himself", "his", "how", "i", "if", "in", "into", "is", "isn't", "it", "its", "itself", "let's", "me", "more", "most", "mustn't", "my", "myself", "no", "nor", "not", "of", "off", "on", "once", "only", "or", "other", "ought", "our", "ours", "ourselves", "out", "over", "own", "same", "shan't", "she", "should", "shouldn't", "so", "some", "such", "than", "that", "the", "their", "theirs", "them", "themselves", "then", "there", "these", "they", "this", "those", "through", "to", "too", "under", "until", "up", "very", "was", "wasn't", "we", "were", "weren't", "what", "when", "where", "which", "while", "who", "whom", "why", "with", "won't", "would", "wouldn't", "you", "your", "yours", "yourself", "yourselves", "also", "going", "get", "got", "just", "like", "know", "think", "really", "thing", "things", "lot", "want", "one", "two", "three", "make", "makes", "made", "say", "said", "says", "now", "new", "way", "well", "much", "many", "still", "even", "back", "around", "actually", "basically", "kind", "sort", "maybe", "right", "yeah", "okay", "look", "looking", "see", "seen", "come", "came", "goes", "went", "give", "given", "take", "taken", "every", "another", "something", "anything", "everything", "nobody", "someone", "people"]
 )
 WORD_RE = re.compile(r"[A-Za-z][A-Za-z'-]{2,}")
 
@@ -49,7 +37,7 @@ def keywords(text: str, limit: int = 15) -> list[tuple[str, int]]:
     words = tokens(text)
     singles = Counter(word for word in words if len(word) > 3 and word not in STOPWORDS)
     pairs: Counter[str] = Counter()
-    for left, right in zip(words, words[1:]):
+    for left, right in zip(words, words[1:], strict=False):
         if left in STOPWORDS or right in STOPWORDS or len(left) < 3 or len(right) < 3:
             continue
         pairs[f"{left} {right}"] += 1
@@ -224,7 +212,7 @@ def channel_report(channel: Channel) -> str:
             f"- Average length: {patterns['average_words']} words",
             f"- With a number: {patterns['with_number']}",
             f"- As a question: {patterns['as_question']}",
-            f"- Most used words: "
+            "- Most used words: "
             + ", ".join(f"{word} ({count})" for word, count in patterns["common_words"]),
         ]
 

@@ -1,0 +1,53 @@
+name: Feature request
+description: A stage, a check, or a document this project should have
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The roadmap lives at the bottom of the README. If your idea is on it, say so and add
+        what the existing entry is missing.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you unable to do today? Describe the workflow, not the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like it to do
+      description: The command you imagine, its inputs and the files it should write.
+      placeholder: |
+        channel-forge metadata --channel "@example" --out outputs/meta
+        -> title-variants.md, chapters.txt, tags.txt
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of the pipeline
+      options:
+        - a new stage
+        - an existing stage (research, analyze, outline, captions, brand, ingest, inspect, vision, kit)
+        - the skill folder or agent instructions
+        - the playbook or docs
+        - packaging, CI or tooling
+    validations:
+      required: true
+  - type: textarea
+    id: guardrails
+    attributes:
+      label: Does it stay inside the guardrails?
+      description: |
+        The project does not download videos, re-upload other channels' work, clone a real
+        person's voice or face, or invent facts. Explain how your idea keeps to that, or where
+        it would need an exception and why.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you do instead today
+      description: A manual step, another tool, or nothing at all.

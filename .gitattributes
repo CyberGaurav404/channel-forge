@@ -1,0 +1,20 @@
+# Keep shell scripts executable on every checkout, whatever the host's core.fileMode is.
+*.sh            text eol=lf
+install-skill.sh text eol=lf
+
+# Python
+*.py            text eol=lf diff=python
+*.md            text eol=lf
+*.yaml          text eol=lf
+*.yml           text eol=lf
+*.json          text eol=lf
+
+# Binary: never diff, never mangle line endings
+*.png           binary
+*.jpg           binary
+*.jpeg          binary
+*.webp          binary
+*.mp4           binary
+*.mov           binary
+*.mp3           binary
+*.wav           binary

@@ -8,7 +8,7 @@ should put to the human first, and the rule that only five of them are worth ask
 from __future__ import annotations
 
 import json
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 
 MAX_QUESTIONS = 5
 

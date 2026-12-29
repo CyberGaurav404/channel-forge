@@ -10,10 +10,10 @@ from __future__ import annotations
 import base64
 import json
 import os
-from pathlib import Path
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
+from pathlib import Path
 
 DEFAULT_BEATS = (
     ("Hook", 0.12, "Name the stake in one sentence, no intro."),

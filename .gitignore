@@ -9,8 +9,9 @@ __pycache__/
 venv/
 *.egg-info/
 .pytest_cache/
+.ruff_cache/
 
-# media
+# media (generated or downloaded - never committed)
 *.mp4
 *.mov
 *.wav
@@ -18,6 +19,15 @@ venv/
 *.png
 *.jpg
 *.jpeg
+*.webp
+
+# ...but the sample fixtures and the docs preview are part of the repo
+!fixtures/**/*.png
+!fixtures/**/*.jpg
+!fixtures/**/*.jpeg
+!fixtures/**/*.webp
+!docs/assets/*.png
+!docs/assets/*.jpg
 
 # per-user project state
 project/
@@ -27,3 +37,7 @@ project/
 .env.*
 !.env.example
 local/
+
+# OS noise
+.DS_Store
+Thumbs.db

@@ -8,7 +8,6 @@ video - the report says so on every page.
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass, field
 
 from .analyze import find_blocks, transcript_stats

@@ -1,0 +1,41 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the ready-to-use bundle
+        run: |
+          mkdir -p dist/channel-forge
+          rsync -a --exclude .git --exclude outputs --exclude dist \
+                --exclude __pycache__ --exclude .venv \
+                ./ dist/channel-forge/
+          cd dist
+          zip -qr channel-forge.zip channel-forge
+          sha256sum channel-forge.zip > channel-forge.zip.sha256
+          cat channel-forge.zip.sha256
+
+      - name: Attach to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/channel-forge.zip
+            dist/channel-forge.zip.sha256
+          generate_release_notes: true
+          body: |
+            Download `channel-forge.zip` for a ready-to-use copy of the whole repo at this
+            tag, or `git clone` and follow the Quickstart in the README.
+
+            Verify the download:
+            ```
+            sha256sum -c channel-forge.zip.sha256
+            ```

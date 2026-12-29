@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 
 from pipeline.feasibility import assess, effort_estimate, guess_minutes, render_report, verdict_line
-from pipeline.research import Video, fetch_video, parse_video_ref
+from pipeline.research import ResearchError, Video, fetch_video, parse_video_ref
 from pipeline.transcript import Cue, load_transcript
 
 FIXTURES = Path(__file__).resolve().parent.parent / "fixtures"
@@ -19,7 +19,7 @@ class VideoRefTests(unittest.TestCase):
             self.assertEqual(parse_video_ref(ref), "dQw4w9WgXcQ")
 
     def test_bad_video_ref(self):
-        with self.assertRaises(Exception):
+        with self.assertRaises(ResearchError):
             parse_video_ref("https://example.com/nothing")
 
     def test_video_fixture(self):

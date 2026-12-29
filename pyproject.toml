@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "channel-forge"
+version = "0.7.0"
+description = "Point it at a YouTube channel, learn the format, build your own original channel: research, transcript analysis, outline, SRT captions and a brand kit."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = [{ name = "Gaurav", email = "gauravaidev@gmail.com" }]
+keywords = ["youtube", "content-creation", "agent-skill", "transcript", "ffmpeg", "video"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Content Creators",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Video",
+]
+dependencies = [
+  "PyYAML>=6.0,<7",
+  "Pillow>=10.0,<13",
+]
+
+[project.optional-dependencies]
+media = [
+  "yt-dlp>=2025.1.1",
+  "imageio-ffmpeg>=0.5.1,<1",
+]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/CyberGaurav404/channel-forge"
+Issues = "https://github.com/CyberGaurav404/channel-forge/issues"
+Changelog = "https://github.com/CyberGaurav404/channel-forge/blob/main/CHANGELOG.md"
+
+[project.scripts]
+channel-forge = "pipeline.cli:main"
+
+[tool.setuptools]
+packages = ["pipeline"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+# Long lines are allowed in prompt templates and docstrings, which quote prose on purpose.
+ignore = ["E501", "SIM117"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

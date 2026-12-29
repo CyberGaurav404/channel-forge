@@ -19,7 +19,7 @@ import shutil
 import subprocess
 import sys
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -190,7 +190,7 @@ def ingest(
         "url": url,
         "right": right,
         "note": note,
-        "claimed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "claimed_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "file": video.name,
         "reported_license": license_field,
         "uploader": info.get("uploader", ""),

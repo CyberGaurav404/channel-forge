@@ -1,4 +1,3 @@
-import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -6,7 +5,13 @@ from pathlib import Path
 from pipeline.analyze import find_blocks, hook_text, keywords, title_patterns, transcript_stats
 from pipeline.assets import brand_description, make_icon, make_thumbnail
 from pipeline.captions import chunk_text, script_to_cues
-from pipeline.research import Channel, ResearchError, fetch_channel, parse_channel_ref, parse_duration
+from pipeline.research import (
+    Channel,
+    ResearchError,
+    fetch_channel,
+    parse_channel_ref,
+    parse_duration,
+)
 from pipeline.transcript import Cue, load_transcript, parse_subtitles, render_srt
 from pipeline.writer import build_outline, render_outline
 

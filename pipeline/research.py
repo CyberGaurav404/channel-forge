@@ -106,9 +106,12 @@ def parse_video_ref(ref: str) -> str:
         if VIDEO_ID_RE.match(candidate):
             return candidate
     parts = [part for part in parsed.path.split("/") if part]
-    if len(parts) >= 2 and parts[0] in ("shorts", "embed", "live"):
-        if VIDEO_ID_RE.match(parts[1]):
-            return parts[1]
+    if (
+        len(parts) >= 2
+        and parts[0] in ("shorts", "embed", "live")
+        and VIDEO_ID_RE.match(parts[1])
+    ):
+        return parts[1]
     raise ResearchError(f"could not read a video id from {ref!r}")
 
 

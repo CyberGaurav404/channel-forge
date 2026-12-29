@@ -1,0 +1,67 @@
+name: Bug report
+description: A command crashes, writes the wrong file, or a test fails on your machine
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before you file: run `bash skills/channel-forge/scripts/check-env.sh` and paste its
+        output. Most failures are a missing ffmpeg, a missing key, or a Python older than 3.12.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran, and what came back.
+      placeholder: |
+        python -m pipeline.cli vision --channel "@example" --out outputs/v
+        -> AttributeError: ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected instead
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Smallest reproduction
+      description: A fixture name, a public channel handle, or a few lines. Never paste a key.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `channel-forge --version`
+      placeholder: channel-forge 0.7.0
+    validations:
+      required: true
+  - type: dropdown
+    id: python
+    attributes:
+      label: Python
+      options: ["3.12", "3.13", "other (say below)"]
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: Ubuntu 24.04 / macOS 15 / Windows 11 + WSL
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: check-env.sh output
+      description: Paste it here. It reports ffmpeg, yt-dlp, keys, and whether Pillow and PyYAML import.
+      render: shell
+  - type: checkboxes
+    id: keys
+    attributes:
+      label: Confirm
+      options:
+        - label: I have not pasted an API key or any other secret in this issue.
+          required: true

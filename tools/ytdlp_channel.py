@@ -6,7 +6,11 @@
 #   python3 ytdlp_channel.py "@handle" --limit 12 --out my_channel.json
 #
 # Metadata only: no video is downloaded.
-import json, subprocess, sys, argparse, os
+import argparse
+import json
+import subprocess
+import sys
+
 
 def fetch(url, limit):
     cmd = ["yt-dlp", "--flat-playlist", "--dump-single-json",
@@ -58,12 +62,13 @@ def main():
     url = a.channel
     if not url.startswith("http"):
         h = url if url.startswith("@") else "@" + url
-        url = "https://www.youtube.com/%s/videos" % h
+        url = f"https://www.youtube.com/{h}/videos"
     elif not url.rstrip("/").endswith(("videos", "shorts", "streams")):
         url = url.rstrip("/") + "/videos"
     ch = convert(fetch(url, a.limit), a.limit)
-    out = a.out or "%s_channel.json" % (ch["handle"].lstrip("@") or "channel")
-    json.dump(ch, open(out, "w"), ensure_ascii=False, indent=1)
+    out = a.out or f"{ch['handle'].lstrip('@') or 'channel'}_channel.json"
+    with open(out, "w", encoding="utf-8") as handle:
+        json.dump(ch, handle, ensure_ascii=False, indent=1)
     print("wrote", out, "|", ch["title"], "|", ch["subscribers"], "subs |", len(ch["videos"]), "videos")
 
 if __name__ == "__main__":
